@@ -1,0 +1,11 @@
+home = "https://servo.org"
+search = "https://duckduckgo.com/?q="
+
+[theme]
+background = "#F5F0E8"
+primary = "#2E5C6E"
+accent = "#C75B39"
+text = "#2C2C2C"
+border = "#D4CFC7"
+tab_inactive = "#E8E3DB"
+tab_active = "#F5F0E8"

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{margin:0;height:80px;overflow:hidden;background:$bg;color:$text;font:13px sans-serif;border-bottom:1px solid $border}
+div{display:flex;gap:4px;padding:5px;height:28px}
+button{border:1px solid $border;border-radius:6px;background:$off;color:$primary;min-width:30px}
+.on{background:$on;border-bottom:2px solid $accent}
+input{flex:1;border:1px solid $border;border-radius:14px;padding:0 12px}
+#ad{color:$accent;align-self:center}
+</style>
+<div id="tabs"></div>
+<div>
+<button onclick="go('back')">←</button><button onclick="go('forward')">→</button>
+<button onclick="go('reload')">⟳</button><button onclick="go('home')">⌂</button>
+<input id="url" onkeydown="if(event.key==='Enter')go('go?u='+encodeURIComponent(this.value))">
+<span id="ad"></span>
+</div>
+<script>
+let n=0;
+// 同じ命令を続けて押せるように番号を付ける
+function go(c){location.href='minamo://'+c+(c.includes('?')?'&':'?')+'n='+(n++)}
+function button(label,cmd,cls){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=()=>go(cmd);return b}
+function render(s){
+  const t=document.getElementById('tabs');t.textContent='';
+  s.tabs.forEach((title,i)=>{t.append(button(title.slice(0,18),'select?i='+i,i===s.active?'on':''),button('×','close?i='+i,''))});
+  t.append(button('＋','new',''));
+  const u=document.getElementById('url');if(document.activeElement!==u)u.value=s.url;
+  document.getElementById('ad').textContent=s.blocked?'🛡 '+s.blocked:'';
+}
+</script>
